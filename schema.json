@@ -46,6 +46,19 @@
         "BlankConfig": {
             "anyOf": [
                 {
+                    "$ref": "#/$defs/BlankConfigValue"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "discriminator": {
+                "propertyName": "type"
+            }
+        },
+        "BlankConfigValue": {
+            "anyOf": [
+                {
                     "additionalProperties": {
                         "type": "string"
                     },
@@ -66,9 +79,6 @@
                         ]
                     },
                     "type": "array"
-                },
-                {
-                    "type": "null"
                 }
             ],
             "discriminator": {
@@ -309,6 +319,19 @@
                     ],
                     "default": null,
                     "title": "字数限制"
+                },
+                "default_blank_text": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "用户未填写时填入的默认文本（草稿）。",
+                    "title": "默认填充文本"
                 }
             },
             "required": [
