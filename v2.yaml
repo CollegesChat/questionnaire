@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/CollegesChat/questionnaire/refs/heads/main/schema.json
 - num: 1
-  title: 如果您在主观题中留下了精彩见解，并希望在最终报告中获得署名，请留下您的常用网名/代号（留空则视为自愿以‘匿名受访者’身份参与开源共享）：[___________]
+  title: 如果您在主观题中留下了精彩见解，并希望在最终报告中获得署名，请留下您的常用网名/代号（不修改则视为自愿以‘匿名受访者’身份参与开源共享）：[___________]
   type: text_area
   required: false
   prompt: （1到16字）
   length_limit: 16
+  default_blank_text: （匿名受访者）
 
 - num: 2
   title: 你的学校是全称是？
@@ -110,7 +111,9 @@
 - num: 11
   title: 宿舍的床位结构是怎样的？
   type: checkbox
-  prompt: 请选择上面的两项中的其中一项、下面四项其中的一项（或者只选最后一项）。如果有混合的情况，请勾选多个。
+  prompt: |
+    ①床型（上两项选一）；②人数（下四项选一）。若你知道的宿舍是有多种类型的，请勾选多个。如果是套间（非大通铺），请在补充文本中强调。
+    套间：多个小房间+共享客厅/卫浴（如3室1厅住12人）；大通铺：一个大房间密集摆床，无房间分隔。
   options:
     - text: 上床下桌
       additional_text:
