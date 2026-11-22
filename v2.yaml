@@ -46,8 +46,11 @@
   required: false
   options:
     - text: 很容易（门槛低/通过率高）
+      additional_text: true
     - text: 一般（有绩点或人数限制）
+      additional_text: true
     - text: 很难（考核严格/名额极少）
+      additional_text: true
     - text: 政策不允许转专业
 
 - num: 7
@@ -199,6 +202,8 @@
   options:
     - text: 允许带电脑
     - text: 明确禁止带电脑
+      additional_text:
+        prompt: 说明是禁止一学期还是仅限特定学院
     - text: 表面不允许但带了也没人管
 
 - num: 17
@@ -259,14 +264,14 @@
     - text: 严禁点外卖，抓到会通报或没收
 
 - num: 24
-  title: 校园内可以骑私家电瓶车吗？
+  title: 校园内可以骑自行车/电瓶车车吗？
   options:
     - text: 可以自由骑行和充电
       additional_text:
-        prompt: 电池在哪能充电？
+        prompt: 若为电瓶车：电池在哪能充电？
     - text: 可以骑，但限制很多或需要办牌照
       additional_text:
-        prompt: 电池在哪能充电？
+        prompt: 若为电瓶车：电池在哪能充电？
     - text: 严禁学生骑行和停放私家电瓶车
 
 - num: 25
@@ -279,10 +284,10 @@
 
 - num: 26
   title: 学校周边的交通便利度如何？
-  type: radio
   prompt: 请在选项的填空中包括是否偏僻，和主城区是否远等信息。
   options:
     - text: 极好，校门口或步行距离内有地铁站
+      additional_text: true
     - text: 一般，需要坐公交车转乘地铁
       additional_text:
         prompt: 转乘耗时？
