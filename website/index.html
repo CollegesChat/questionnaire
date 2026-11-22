@@ -148,9 +148,12 @@ function renderQuestion(q) {
   } else if (type === 'text_area') {
     const maxlength = q.length_limit ? `maxlength="${q.length_limit}"` : '';
     const placeholder = q.length_limit ? `placeholder="最多 ${q.length_limit} 字"` : '';
+    const defaultValue = q.default_blank_text || '';
+    const classAttr = defaultValue ? 'text-input default-value' : 'text-input';
+    const defaultAttr = defaultValue ? ` data-default="${defaultValue}"` : '';
     content = `
-      <textarea class="text-input" rows="3" ${maxlength} ${placeholder} data-q="${q.num}"></textarea>
-      ${q.length_limit ? `<div class="length-hint" id="length-${q.num}">0 / ${q.length_limit}</div>` : ''}
+      <textarea class="${classAttr}" rows="3" ${maxlength} ${placeholder}${defaultAttr} data-q="${q.num}">${defaultValue}</textarea>
+      ${q.length_limit ? `<div class="length-hint" id="length-${q.num}">${defaultValue.length} / ${q.length_limit}</div>` : ''}
     `;
   }
 
@@ -237,6 +240,10 @@ function handleInput(e) {
   }
 
   if (target.classList.contains('blank-input') && target.dataset.default !== undefined) {
+    target.classList.toggle('default-value', target.value === target.dataset.default);
+  }
+
+  if (target.classList.contains('text-input') && target.dataset.default !== undefined) {
     target.classList.toggle('default-value', target.value === target.dataset.default);
   }
 }
