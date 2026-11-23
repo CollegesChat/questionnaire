@@ -266,12 +266,12 @@
 - num: 24
   title: 校园内可以骑自行车/电瓶车车吗？
   options:
-    - text: 可以自由骑行和充电
+    - text: 可以自由骑行（自行车与电瓶车均宽松）
       additional_text:
-        prompt: 若为电瓶车：电池在哪能充电？
-    - text: 可以骑，但限制很多或需要办牌照
+        prompt: 补充说明，如充电是否方便、可在哪里充电等等
+    - text: 有限制（如仅限自行车、需办牌照或限区域）
       additional_text:
-        prompt: 若为电瓶车：电池在哪能充电？
+        prompt: 补充说明，如具体限制
     - text: 严禁学生骑行和停放车辆
 
 - num: 25
