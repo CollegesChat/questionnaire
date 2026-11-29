@@ -51,10 +51,7 @@
                 {
                     "type": "null"
                 }
-            ],
-            "discriminator": {
-                "propertyName": "type"
-            }
+            ]
         },
         "BlankConfigValue": {
             "anyOf": [
@@ -80,10 +77,7 @@
                     },
                     "type": "array"
                 }
-            ],
-            "discriminator": {
-                "propertyName": "type"
-            }
+            ]
         },
         "CheckboxQuestion": {
             "additionalProperties": false,
@@ -172,7 +166,7 @@
                 },
                 "blank_count": {
                     "default": 2,
-                    "description": "fill_blank 类型的多项填空题，空格数必须大于 1",
+                    "description": "空格数量，至少为 1；大于 1 时按多项填空拆分",
                     "minimum": 1,
                     "title": "空格数量",
                     "type": "integer"
@@ -180,13 +174,13 @@
                 "regex": {
                     "$ref": "#/$defs/BlankConfig",
                     "default": null,
-                    "description": "各空格的正则校验规则。支持混合格式：str 按顺序对应，dict 显式指定位置。少于 blank_count 时，未指定的空格不校验；多于则报错。",
+                    "description": "各空格的正则校验规则（整格匹配）。支持混合格式：str 按顺序对应，dict 显式指定位置。少于 blank_count 时，未指定的空格不校验；多于则报错。",
                     "title": "正则校验规则"
                 },
                 "default_blank_text": {
                     "$ref": "#/$defs/BlankConfig",
                     "default": null,
-                    "description": "各空格的默认填充文本。dict 格式：键为空格序号（从1起），值为默认文本；list 格式支持混合：str 按顺序填充，dict 显式指定位置（如 [\"北京\", {5: \"广州\"}, \"上海\"]）。",
+                    "description": "各空格的默认填充文本。dict 格式：键为空格序号（从1起），值为默认文本；list 格式支持混合：str 按顺序填充，dict 显式指定位置并推进游标（其后的 str 从该键之后继续）。",
                     "title": "默认填充文本"
                 }
             },
