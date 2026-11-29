@@ -112,11 +112,12 @@
         required: true
 
 - num: 11
-  title: 宿舍的床位结构是怎样的？
+  title: 宿舍的床位结构是怎样的？（可选，不住宿舍请跳过）
   type: checkbox
   prompt: |
-    ①床型（上两项选一）；②人数（下四项选一）。若你知道的宿舍是有多种类型的，请勾选多个。如果是套间（非大通铺），请在补充文本中强调。
+    ①床型（上两项选一）；②人数（下四项选一）。若你知道的宿舍是有多种类型的，请勾选多个（若知道比例请填写）。如果是套间（非大通铺），请在补充文本中强调。
     套间：多个小房间+共享客厅/卫浴（如3室1厅住12人）；大通铺：一个大房间密集摆床，无房间分隔。
+  required: false
   options:
     - text: 上床下桌
       additional_text:
@@ -162,23 +163,24 @@
         prompt: 补充说明
 
 - num: 13
-  title: 宿舍有独立卫浴吗？
+  title: 宿舍有独立卫浴吗？（可选，不住宿舍请跳过）
   type: checkbox
   prompt: 可补充：热水供应时间？
+  required: false
   options:
     - text: 有独卫
       additional_text:
         prompt: 补充说明（以及如果没有独浴的话，澡堂离宿舍多远？）
     - text: 有独浴
       additional_text:
-        prompt: 补充说明（以及如果没有独浴的话，澡堂离宿舍多远？）
+        prompt: 补充说明
     - text: 完全没有
       additional_text:
         required: true
         prompt: 澡堂离宿舍多远？
 
 - num: 14
-  title: 每天会断电断网吗？（可选）
+  title: 每天会断电断网吗？（可选，不住宿舍请跳过）
   type: checkbox
   required: false
   prompt: 如果不断电也不断网可直接跳过
@@ -193,9 +195,8 @@
         required: true
 
 - num: 15
-  title: 宿舍的限电功率是多少？会没收违禁电器吗 / 查违章电器严不严？宿舍允许挂隐私床帘 / 遮光窗帘吗？（可选）
+  title: 宿舍的限电功率是多少？会没收违禁电器吗 / 查违章电器严不严？宿舍允许挂隐私床帘 / 遮光窗帘吗？（可选，不住宿舍/不知道请跳过）
   required: false
-  prompt: 不知道请跳过。
 
 - num: 16
   title: 大一刚入学允许带电脑吗？
@@ -207,7 +208,8 @@
     - text: 表面不允许但带了也没人管
 
 - num: 17
-  title: 晚上宿舍会查寝或封寝吗？
+  title: 晚上宿舍会查寝或封寝吗？（可选，不住宿舍请跳过）
+  required: false
   options:
     - text: 既查寝又封寝
       additional_text:
