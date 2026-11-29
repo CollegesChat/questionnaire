@@ -8,11 +8,11 @@
   default_blank_text: （匿名受访者）
 
 - num: 2
-  title: 你的学校是全称是？
+  title: 你的学校全称是？
   type: text_area
 
 - num: 3
-  title: 你的入学年份及就读专业是什么？___年入学，专业为___，你的性別是___？
+  title: 你的入学年份及就读专业是什么？___年入学，专业为___，性別为___。
   type: fill_blank
   blank_count: 3
   regex:
@@ -264,7 +264,7 @@
     - text: 严禁点外卖，抓到会通报或没收
 
 - num: 24
-  title: 校园内可以骑自行车/电瓶车车吗？
+  title: 校园内可以骑自行车/电瓶车吗？
   options:
     - text: 可以自由骑行（自行车与电瓶车均宽松）
       additional_text:
